@@ -19,6 +19,7 @@
     "3c21810b5bac2ccd497c",
     "48cef44e63248f1fe3d4",
     "4cd8635345042051ac36",
+    "7a0fc5e3680258c9d937",
     "a93484b08e318cdf2cb7",
     "ad4fbbfa75e3704da200",
     "ee7fce2bd31bdd8fb06d"
@@ -405,6 +406,82 @@
           "url": "/assets/imagenes/portada-generada/3c21810b5bac2ccd497c/difusa.webp",
           "bytes": 5934,
           "sha256": "b11245331e84f22befc1f64df406ee87c35defd946416790d7febeef13608207"
+        }
+      ]
+    },
+    "/assets/imagenes/portada/medellin-centro.jpg": {
+      "id": "7a0fc5e3680258c9d937",
+      "width": 1280,
+      "height": 960,
+      "focus": {
+        "x": 51.5625,
+        "y": 0
+      },
+      "sourceSha256": "27650fe392c221a5c21c4f008feb63bee28ebffc25cf1d1f9cb151aa745cd909",
+      "images": [
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/480.webp",
+          "bytes": 84956,
+          "sha256": "449fb094f1ba3caae49a5d2571786b53ed119e9c4c2762915bf2247dfdb8c668",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/780.webp",
+          "bytes": 201226,
+          "sha256": "1dfb4e155511f37c7d04071d433b10f816d9a2257785230af631a1da0924451a",
+          "width": 780,
+          "height": 585
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/1200.webp",
+          "bytes": 420694,
+          "sha256": "9298d3e94de6ea8c95eac5532fe1cf72576dfee7f5a4cc24e8179c5a0a55bce1",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/1280.webp",
+          "bytes": 425178,
+          "sha256": "1025010ccc54b8f48596c576201f78ecd6d7473beaf85b78373f35feb76dedd6",
+          "width": 1280,
+          "height": 960
+        }
+      ],
+      "blur": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/difusa.webp",
+      "files": [
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/480.webp",
+          "bytes": 84956,
+          "sha256": "449fb094f1ba3caae49a5d2571786b53ed119e9c4c2762915bf2247dfdb8c668",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/780.webp",
+          "bytes": 201226,
+          "sha256": "1dfb4e155511f37c7d04071d433b10f816d9a2257785230af631a1da0924451a",
+          "width": 780,
+          "height": 585
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/1200.webp",
+          "bytes": 420694,
+          "sha256": "9298d3e94de6ea8c95eac5532fe1cf72576dfee7f5a4cc24e8179c5a0a55bce1",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/1280.webp",
+          "bytes": 425178,
+          "sha256": "1025010ccc54b8f48596c576201f78ecd6d7473beaf85b78373f35feb76dedd6",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "url": "/assets/imagenes/portada-generada/7a0fc5e3680258c9d937/difusa.webp",
+          "bytes": 7100,
+          "sha256": "fe00545c8a29e8d175412fecec6435dc5f606c6ca58dab9af95fce4139bdaffd"
         }
       ]
     }

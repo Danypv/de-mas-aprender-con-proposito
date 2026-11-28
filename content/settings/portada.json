@@ -51,6 +51,16 @@
       "desktop_y": 50,
       "mobile_x": 50,
       "mobile_y": 50
+    },
+    {
+      "manual_framing": false,
+      "title": "Medellín",
+      "image": "/assets/imagenes/portada/medellin-centro.jpg",
+      "mobile_image": "",
+      "desktop_x": 50,
+      "desktop_y": 50,
+      "mobile_x": 50,
+      "mobile_y": 50
     }
   ]
 }
