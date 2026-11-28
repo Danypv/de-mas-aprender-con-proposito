@@ -46,6 +46,7 @@ jobs:
           npm run test:search
           npm run test:images
           npm run test:portada
+          npm run test:presentacion
       - name: Validar y generar las secciones
         run: |
           npm run check:content
