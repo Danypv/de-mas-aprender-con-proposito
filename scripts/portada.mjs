@@ -193,7 +193,7 @@ function headHtml(root, config, assets) {
 
 function imagesHtml(config, assets) {
   const images = config.carousel ? config.images : config.images.slice(0, 1);
-  return `\n      <div class="capas" aria-hidden="true" data-portada data-intervalo="${config.interval * 1000}">${images.map((photo, index) => photoHtml(photo, assets, index)).join('')}<div class="capa capa-velo"></div></div>\n      ${images.length > 1 ? '<button class="portada-pausa" type="button" data-portada-pausa data-pagefind-ignore hidden aria-pressed="false">Pausar imágenes</button>' : ''}\n      `;
+  return `\n      <div class="capas" aria-hidden="true" data-portada data-intervalo="${config.interval * 1000}">${images.map((photo, index) => photoHtml(photo, assets, index)).join('')}<div class="capa capa-velo"></div></div>\n      `;
 }
 
 function replaceBlock(html, name, value) {

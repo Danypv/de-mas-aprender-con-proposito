@@ -4,12 +4,10 @@
   const root = stage.closest('#inicio');
   const slides = [...stage.querySelectorAll('[data-portada-foto]')];
   if (!slides.length) return;
-  const button = root.querySelector('[data-portada-pausa]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
   const interval = Math.max(5000, Math.min(60000, Number(stage.dataset.intervalo) || 10000));
-  let current = 0, timer = null, paused = false, focused = false, hovered = false, visible = true, busy = false;
-  const running = () => slides.length > 1 && !paused && !focused && !hovered && !reduced.matches && !document.hidden && visible;
+  let current = 0, timer = null, visible = true, busy = false;
+  const running = () => slides.length > 1 && !reduced.matches && !document.hidden && visible;
 
   // Cover can need a much wider bitmap than the phone viewport. Account for
   // the frame's height and each photo's aspect ratio before choosing srcset.
@@ -55,12 +53,6 @@
   function schedule() {
     window.clearTimeout(timer);
     timer = null;
-    if (button) {
-      button.hidden = slides.length < 2;
-      button.disabled = reduced.matches;
-      button.setAttribute('aria-pressed', String(paused || reduced.matches));
-      button.textContent = reduced.matches ? 'Imágenes estáticas' : paused ? 'Reanudar imágenes' : 'Pausar imágenes';
-    }
     if (running() && !busy) timer = window.setTimeout(advance, interval);
   }
 
@@ -85,13 +77,8 @@
   // resurrect a photograph that the editor has removed.
   const first = slides[0].querySelector('img');
   first.addEventListener('error', () => { first.style.visibility = 'hidden'; });
-  button?.addEventListener('click', () => { paused = !paused; schedule(); });
   reduced.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
-  root.addEventListener('mouseenter', () => { if (hoverMedia.matches) { hovered = true; schedule(); } });
-  root.addEventListener('mouseleave', () => { hovered = false; schedule(); });
-  root.addEventListener('focusin', event => { if (event.target !== button) { focused = true; schedule(); } });
-  root.addEventListener('focusout', event => { focused = !!event.relatedTarget && event.relatedTarget !== button && root.contains(event.relatedTarget); schedule(); });
   if ('IntersectionObserver' in window) new window.IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: 0 }).observe(root);
   schedule();
 })();
