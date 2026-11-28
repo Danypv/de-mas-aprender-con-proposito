@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {sharedFooter} from './footer.mjs';
 import {checkResponsiveImages} from './responsive-images.mjs';
 import {checkPortada} from './portada.mjs';
+import {checkPresentacion} from './presentacion.mjs';
 
 const root=path.resolve(process.argv[2]||process.cwd());
 const origin='https://somosdemas.com';
@@ -31,6 +32,7 @@ for(const route of routes){
   }
 }
 const home=load('/');
+checkPresentacion(root);
 for(const name of ['post','reading','essay','video','episode','collection','essays','videos','podcast']){
   assert(fs.readFileSync(path.join(root,'templates',name+'.html'),'utf8').split('</head>')[0].includes('href="/assets/bordes.css?'),name+': plantilla sin el estilo común de bordes');
 }
