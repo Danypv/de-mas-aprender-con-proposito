@@ -84,3 +84,10 @@ h2{font-size:clamp(2.1rem,3.7vw,3.15rem)}
 @media(max-width:380px){.lab-menu{gap:10px;font-size:.875rem}.lab-menu .lab-volver{padding-left:10px}.lab-marca{gap:0}.lab-marca img{width:50px}.lab-marca>span{font-size:1.125rem;padding-left:6px}.lab-proyecto-texto{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @media print{.cabecera,.salto,.lab-simbolo,.lab-boton,.pie-pagina{display:none}.lab-hero,.lab-acerca{background:#fff;color:#000}.lab-hero-interior,.lab-desarrollos,.lab-acerca{padding-block:24px}.lab-hero h1 span,.lab-etiqueta,.lab-acerca-texto{color:#000}.lab-proyecto{break-inside:avoid}.lab-acerca-interior{display:block}.lab-acerca-texto{margin-top:20px}}
+
+/* Fotografía aprobada para Ciencia en la ciudad. */
+.lab-proyecto-visual--foto{position:relative;justify-content:center;padding:0;overflow:hidden}
+.lab-proyecto-visual--foto .lab-visual-cabecera{position:absolute;z-index:1;top:24px;left:26px;right:26px}
+.lab-proyecto-visual--foto picture{display:block;width:100%}
+.lab-proyecto-visual--foto img{display:block;max-width:none;width:100%;height:auto;margin:0;aspect-ratio:1;object-fit:contain}
+@media(max-width:650px){.lab-proyecto-visual--foto .lab-visual-cabecera{top:14px;left:18px;right:18px;gap:8px}.lab-proyecto-visual--foto .lab-visual-cabecera>span:first-child{max-width:none}.lab-proyecto-visual--foto .lab-distintivo{padding:5px 9px}}
