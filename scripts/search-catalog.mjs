@@ -41,6 +41,7 @@ export function searchDocuments(root = process.cwd()) {
   }
   const publications = [...sources.keys()];
   add('/', { title: 'DE+ · Aprender con propósito' }, 'Proyecto', 'page');
+  if(fs.existsSync(path.join(root,'lab/index.html'))) add('/lab/', { title: 'DE+Lab · Ideas que se convierten en herramientas', summary: 'El laboratorio de desarrollos de DE+. Conoce Ciencia en la ciudad, nuestro buscador de revistas de Medellín.' }, 'Proyecto', 'page');
   add('/blog/', { title: 'Blog' }, 'Blog', 'catalog');
   if(fs.existsSync(path.join(root,'ensayos/index.html'))) add('/ensayos/', {title:'Ensayos',summary:'Textos que desarrollan ideas y abren preguntas.'}, 'Ensayos', 'catalog');
   add('/lecturas/', { title: 'Lecturas selectas' }, 'Lecturas selectas', 'catalog');

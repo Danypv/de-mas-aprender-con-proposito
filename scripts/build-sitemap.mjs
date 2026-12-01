@@ -10,6 +10,7 @@ const root = process.cwd();
 const origin = 'https://somosdemas.com';
 const routes = new Set(['/', '/blog/', '/lecturas/', '/podcast/', '/videos/']);
 if(fs.existsSync(path.join(root,'ensayos/index.html'))) routes.add('/ensayos/');
+if(fs.existsSync(path.join(root,'lab/index.html'))) routes.add('/lab/');
 const add = (prefix, slug) => {
   if (typeof slug !== 'string' || !/^[\p{L}\p{N}][\p{L}\p{N}-]*$/u.test(slug)) throw Error(`Sitemap: identificador no válido en ${prefix}`);
   routes.add(`/${prefix}/${encodeURIComponent(slug)}/`);

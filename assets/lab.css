@@ -1,0 +1,92 @@
+@font-face{font-family:Montserrat;src:url('/assets/fonts/montserrat-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Montserrat;src:url('/assets/fonts/montserrat-extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:Roboto;src:url('/assets/fonts/roboto-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Roboto;src:url('/assets/fonts/roboto-medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Roboto Condensed';src:url('/assets/fonts/robotocondensed-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+:root{--negro:#000;--negro-suave:#161616;--amarillo:#ffb600;--blanco:#fff;--gris:#57534d;--ocre:#805500;--linea:#dedede;--marca:Montserrat,'Helvetica Neue',Arial,sans-serif;--lectura:Roboto,'Helvetica Neue',Arial,sans-serif;--condensada:'Roboto Condensed',Roboto,sans-serif;--margen:48px;--ancho:1180px;--signo:polygon(39.3% 0,60.7% 0,60.7% 39.3%,100% 39.3%,100% 60.7%,60.7% 60.7%,60.7% 100%,39.3% 100%,39.3% 60.7%,0 60.7%,0 39.3%,39.3% 39.3%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--negro);background:var(--blanco);font-family:var(--lectura);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amarillo);outline-offset:5px}
+img{max-width:100%;height:auto}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--marca);font-weight:600;letter-spacing:-.045em;line-height:1.09;text-wrap:balance}
+h2{font-size:clamp(2.1rem,3.7vw,3.15rem)}
+.contenedor{width:min(var(--ancho),calc(100% - var(--margen)*2));margin-inline:auto}
+.salto{position:absolute;top:-100px;left:20px;z-index:50;padding:12px 18px;background:var(--amarillo);color:#000;font-weight:500;text-decoration:none}
+.salto:focus{top:15px}
+.cabecera{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #292929}
+.navegacion{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:80px}
+.lab-marca{display:flex;align-items:center;gap:4px;flex:none;color:#fff;text-decoration:none;font-family:var(--marca);font-weight:600}
+.lab-marca img{display:block;width:72px;height:57px}
+.lab-marca>span{font-size:1.4rem;letter-spacing:-.04em;padding-left:12px;border-left:1px solid #5d4b1e;line-height:1.15}
+.lab-menu{display:flex;align-items:center;gap:32px;margin-left:auto;font-family:var(--marca);font-weight:600;font-size:.875rem}
+.lab-menu a{padding:12px 0;color:#ededed;text-decoration:none}
+.lab-menu a:hover{color:var(--amarillo)}
+.lab-menu .lab-volver{padding-left:28px;border-left:1px solid #4b3d19;color:var(--amarillo)}
+.lab-volver{white-space:nowrap}
+.lab-hero{position:relative;overflow:hidden;background:#000;color:#fff}
+.lab-hero-interior{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:50px;padding-block:92px 84px}
+.lab-etiqueta{margin-bottom:20px;color:var(--ocre);font-family:var(--condensada);font-size:.875rem;font-weight:700;line-height:1.45;letter-spacing:.15em;text-transform:uppercase}
+.lab-etiqueta::before{display:inline-block;content:'';width:8px;height:8px;margin-right:10px;background:var(--amarillo);clip-path:var(--signo);vertical-align:1px}
+.lab-hero .lab-etiqueta,.lab-acerca .lab-etiqueta{color:var(--amarillo)}
+.lab-hero h1{max-width:12ch;font-size:clamp(3rem,5.5vw,5rem);font-weight:800;line-height:1.035;letter-spacing:-.055em}
+.lab-hero h1 span{color:var(--amarillo)}
+.lab-entradilla{max-width:40ch;margin-top:30px;color:#c7c7c7;font-size:1.1875rem;line-height:1.65}
+.lab-boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 23px;border:1px solid transparent;border-radius:12px;font-family:var(--marca);font-size:.875rem;font-weight:600;line-height:1.5;text-decoration:none;transition:background-color 160ms ease,box-shadow 160ms ease}
+.lab-boton-amarillo{margin-top:32px;background:var(--amarillo);color:#000}
+.lab-boton-amarillo:hover{background:#ffc438;box-shadow:0 4px 24px #ffb60020}
+.lab-boton-negro{background:#000;color:#fff}
+.lab-boton-negro:hover{background:#292929}
+.lab-boton-negro:focus-visible{outline-color:var(--ocre)}
+.lab-simbolo{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;max-width:405px;width:100%;justify-self:end}
+.lab-orbita{position:absolute;border:1px solid #665022;border-radius:34px;transform:rotate(-12deg)}
+.lab-orbita-exterior{inset:4% 3%;border-color:#42371f}
+.lab-orbita-interior{inset:13% 12%;transform:rotate(9deg);background:#10100c;border-color:#7d5c16}
+.lab-mas{position:relative;z-index:1;width:44%;aspect-ratio:1;background:var(--amarillo);clip-path:var(--signo);transform:rotate(-3deg)}
+.lab-simbolo-palabra{position:absolute;right:0;bottom:-30px;left:0;text-align:center;color:#999;font-family:var(--lectura);font-size:.875rem;letter-spacing:.02em}
+.lab-hero-pie{display:flex;justify-content:space-between;gap:25px;padding-block:22px;border-top:1px solid #2a2a2a;color:#a5a5a5;font-size:.875rem}
+.lab-desarrollos{padding-block:90px 60px}
+.lab-seccion-cabecera{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;margin-bottom:44px}
+.lab-seccion-cabecera .lab-etiqueta{margin-bottom:16px}
+.lab-seccion-cabecera>p{max-width:30ch;color:var(--gris);font-size:1.125rem}
+.lab-proyecto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--linea);border-radius:18px;overflow:hidden;background:#fff}
+.lab-proyecto-visual{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:30px;background:var(--amarillo);color:#000}
+.lab-visual-cabecera{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.875rem;line-height:1.4}
+.lab-visual-cabecera>span:first-child{font-weight:500}
+.lab-distintivo{padding:7px 12px;border:1px solid #0005;border-radius:20px;font-size:.875rem}
+.lab-proyecto-visual img{display:block;width:100%;margin-block:16px 0}
+.lab-visual-pie{font-family:var(--marca);font-size:.875rem;font-weight:600}
+.lab-proyecto-texto{padding:48px 44px}
+.lab-proyecto-texto .lab-etiqueta{margin-bottom:22px}
+.lab-proyecto h3{font-size:clamp(2.5rem,4.3vw,3.6rem);line-height:1.04;letter-spacing:-.05em}
+.lab-proyecto-apertura{margin-top:26px;color:#191919;font-size:1.1875rem;font-weight:500;line-height:1.55}
+.lab-proyecto-texto>p:not([class]){margin-top:18px;color:var(--gris)}
+.lab-proyecto-texto .lab-boton{margin-top:28px}
+.lab-disponibilidad{max-width:34ch;margin-top:16px;color:var(--gris);font-size:.875rem;line-height:1.55}
+.lab-coleccion-nota{display:flex;align-items:center;gap:16px;margin-top:28px;padding-block:14px;color:var(--gris);font-size:.9375rem}
+.lab-signo{display:block;flex:none;width:16px;height:16px;background:var(--amarillo);clip-path:var(--signo)}
+.lab-ciencia{padding-block:66px 88px;background:#f5f5f5}
+.lab-ciencia-interior,.lab-acerca-interior{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
+.lab-ciencia h2{max-width:15ch}
+.lab-ciencia-detalle>p+p,.lab-acerca-texto>p+p{margin-top:20px}
+.lab-ciencia-detalle{color:var(--gris);padding-top:2px;font-size:1.125rem;line-height:1.75}
+.lab-ciencia-nota{margin-top:28px;padding-left:22px;border-left:3px solid var(--amarillo)}
+.lab-ciencia-nota>span{color:#171717;font-size:.9375rem;font-weight:500}
+.lab-ciencia-nota p{margin-top:6px;font-size:1rem}
+.lab-acerca{padding-block:80px 88px;background:#161616;color:#fff}
+.lab-acerca h2{max-width:15ch}
+.lab-acerca-texto{max-width:51ch;color:#c6c6c6;font-size:1.125rem;line-height:1.75}
+.lab-enlace{display:inline-block;margin-top:28px;padding-block:5px;border-bottom:1px solid var(--amarillo);color:#fff;font-size:1rem;text-decoration:none}
+.lab-enlace:hover{color:var(--amarillo)}
+
+@media(min-width:1600px){.lab-hero h1{font-size:5.25rem}}
+@media(max-width:1100px){.lab-hero-interior{gap:30px;padding-block:75px}.lab-hero h1{font-size:clamp(3rem,5.5vw,4.5rem)}.lab-proyecto-texto{padding:38px 32px}.lab-proyecto-visual{padding:26px}.lab-ciencia-interior,.lab-acerca-interior{gap:50px}.lab-menu{gap:24px}}
+@media(max-width:850px){:root{--margen:28px}.lab-hero-interior{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px}.lab-simbolo-palabra{display:none}.lab-hero h1{font-size:3.5rem}.lab-entradilla{font-size:1.125rem}.lab-proyecto{grid-template-columns:1fr}.lab-proyecto-visual{padding:26px 32px}.lab-proyecto-visual img{max-width:470px;width:100%;margin:-12px auto -20px}.lab-proyecto-texto{padding:38px}.lab-proyecto h3{font-size:3.4rem}.lab-proyecto-apertura{max-width:42ch}.lab-proyecto-texto>p:not([class]){max-width:56ch}.lab-seccion-cabecera{gap:30px}.lab-seccion-cabecera>p{max-width:25ch;font-size:1rem}.lab-menu .lab-volver{padding-left:20px}.lab-menu{gap:22px}}
+@media(max-width:650px){:root{--margen:20px}html{scroll-padding-top:94px}.navegacion{min-height:74px;gap:12px}.lab-marca img{width:58px;height:46px}.lab-marca>span{padding-left:8px;font-size:1.1875rem}.lab-menu{gap:14px;font-size:.875rem}.lab-menu-acerca{display:none}.lab-menu .lab-volver{padding-left:14px}.lab-hero-interior{display:block;padding-block:62px 54px}.lab-hero h1{max-width:12ch;font-size:clamp(2.5rem,9.6vw,3.8rem);line-height:1.06}.lab-hero .lab-etiqueta{font-size:.875rem;letter-spacing:.09em}.lab-entradilla{max-width:34ch;margin-top:26px;font-size:1.125rem}.lab-simbolo{display:none}.lab-hero-pie{padding-block:18px;font-size:.875rem}.lab-hero-pie>span:last-child{display:none}.lab-desarrollos{padding-block:56px 38px}.lab-seccion-cabecera{display:block;margin-bottom:28px}.lab-seccion-cabecera>p{max-width:34ch;margin-top:20px;font-size:1.0625rem}.lab-seccion-cabecera h2 br{display:none}.lab-proyecto-visual{padding:22px}.lab-proyecto-visual img{margin:4px auto -8px}.lab-visual-cabecera{gap:10px}.lab-visual-cabecera>span:first-child{max-width:12ch}.lab-visual-pie{font-size:.875rem}.lab-proyecto-texto{padding:30px 24px 34px}.lab-proyecto-texto .lab-etiqueta{font-size:.875rem;letter-spacing:.09em}.lab-proyecto h3{font-size:clamp(2.5rem,10vw,3.2rem)}.lab-proyecto-apertura{font-size:1.1875rem;margin-top:24px}.lab-proyecto-texto>p:not([class]){font-size:1.125rem}.lab-disponibilidad{font-size:.9375rem}.lab-coleccion-nota{align-items:flex-start;margin-top:20px;font-size:1rem}.lab-signo{margin-top:6px}.lab-ciencia{padding-block:48px 56px}.lab-ciencia-interior,.lab-acerca-interior{grid-template-columns:1fr;gap:28px}.lab-ciencia h2{max-width:17ch}.lab-ciencia-detalle,.lab-acerca-texto{font-size:1.125rem}.lab-acerca{padding-block:52px 58px}.lab-enlace{font-size:1rem}.lab-etiqueta{margin-bottom:17px}}
+@media(max-width:480px){.lab-menu-desarrollos{display:none}}
+@media(max-width:380px){.lab-menu{gap:10px;font-size:.875rem}.lab-menu .lab-volver{padding-left:10px}.lab-marca{gap:0}.lab-marca img{width:50px}.lab-marca>span{font-size:1.125rem;padding-left:6px}.lab-proyecto-texto{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{.cabecera,.salto,.lab-simbolo,.lab-boton,.pie-pagina{display:none}.lab-hero,.lab-acerca{background:#fff;color:#000}.lab-hero-interior,.lab-desarrollos,.lab-ciencia,.lab-acerca{padding-block:24px}.lab-hero h1 span,.lab-etiqueta,.lab-entradilla,.lab-acerca-texto{color:#000}.lab-proyecto{break-inside:avoid}.lab-ciencia-interior,.lab-acerca-interior{display:block}.lab-ciencia-detalle,.lab-acerca-texto{margin-top:20px}}

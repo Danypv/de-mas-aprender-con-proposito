@@ -1,6 +1,12 @@
 # de-mas-aprender-con-proposito
 DE+ · Aprender con propósito. Filosofía, educación, lectura y cultura.
 
+## DE+Lab
+
+La página `/lab/` reúne los desarrollos del laboratorio. Su contenido está en `lab/index.html`, con estilos propios en `assets/lab.css` y una ilustración vectorial en `assets/lab-ciudad.svg`. Comparte las fuentes, el amarillo `#ffb600`, los logotipos, el pie y el buscador global de DE+. El enlace desde la portada se incorporará en una etapa posterior.
+
+«Ciencia en la ciudad» se presenta en preparación. Al integrar su aplicación, se debe sustituir el enlace «Conocer el proyecto» por la dirección verificada del buscador y actualizar el estado y el aviso de disponibilidad. No se incluye una búsqueda simulada ni una dirección provisional. Para añadir otros desarrollos, se pueden incorporar artículos a la sección `desarrollos` manteniendo una identificación y un destino propios. La página se conserva durante las publicaciones de Pages CMS y participa en el sitemap y la búsqueda del sitio.
+
 ## Imágenes adaptables
 
 La publicación prepara copias adaptables de alta calidad de las imágenes locales de más de 32 KB que se usan en páginas públicas. Los originales de `assets/imagenes/blog` permanecen intactos. Las copias conservan el encuadre, la proporción, la transparencia y el perfil de color; no se amplían por encima de la resolución original. Se usa WebP cuando reduce el peso. Si el original ya es más eficiente a gran resolución, se preparan copias pequeñas en su propio formato y se conserva el original como candidato de máxima resolución. Los logotipos, las imágenes externas, las animaciones y los archivos pequeños conservan su tratamiento anterior.
