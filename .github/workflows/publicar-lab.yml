@@ -62,6 +62,8 @@ jobs:
     if: needs.revisar.outputs.construir == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      paquete: ${{ steps.paquete.outputs.nombre }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -107,8 +109,12 @@ jobs:
         run: |
           python principal/scripts/test-assemble-lab.py
           python principal/scripts/assemble-lab.py --main principal --search buscador/sitio --output _site --main-sha "$MAIN_SHA" --source-sha "$SOURCE_SHA" --data-sha "$DATA_SHA"
+      - name: Identificar el paquete de esta construcción
+        id: paquete
+        run: echo "nombre=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.paquete.outputs.nombre }}
           path: _site
           retention-days: 1
 
@@ -125,3 +131,5 @@ jobs:
       - name: Publicar el sitio completo
         id: publicar
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.construir.outputs.paquete }}
