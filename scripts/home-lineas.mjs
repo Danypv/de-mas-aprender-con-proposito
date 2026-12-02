@@ -10,6 +10,7 @@ export const marcasLineas = {
 };
 const block = /<!-- LINEAS_HOME_START -->[\s\S]*?<!-- LINEAS_HOME_END -->/;
 const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const titular = text => text.split(/\r?\n/).map(part => part.trim()).filter(Boolean).map((part,index) => `<span${index ? ' class="linea-deplus-remate"' : ''}>${escape(part)}</span>`).join('\n');
 
 export function normalizeLineas(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Líneas de DE+: configuración no válida.');
@@ -56,7 +57,7 @@ export function updateHomeLineas(home, root) {
     if (!home.includes('<!-- BLOG_HOME_START -->')) throw Error('Líneas de DE+: falta el espacio antes del Blog.');
     home = home.replace('<!-- BLOG_HOME_START -->','<!-- LINEAS_HOME_START --><!-- LINEAS_HOME_END -->\n\n    <!-- BLOG_HOME_START -->');
   }
-  const cards = lines.map(line => `<section class="linea-deplus" id="deplus-${line.id}" aria-labelledby="deplus-${line.id}-titulo"><h2 class="linea-deplus-marca" id="deplus-${line.id}-titulo" aria-label="${line.name}"><img src="/assets/marca/isotipo-blanco-amarillo.svg" alt="" aria-hidden="true" width="84" height="66" loading="lazy" decoding="async"><span>${line.suffix}</span></h2>${line.text ? `<p class="linea-deplus-texto">${escape(line.text)}</p>` : ''}${line.button ? `<a class="linea-deplus-boton" href="${line.url}">${escape(line.button)}</a>` : ''}</section>`).join('\n');
+  const cards = lines.map(line => `<section class="linea-deplus" id="deplus-${line.id}" aria-labelledby="deplus-${line.id}-titulo"><h2 class="linea-deplus-marca" id="deplus-${line.id}-titulo" aria-label="${line.name}"><img src="/assets/marca/isotipo-blanco-amarillo.svg" alt="" aria-hidden="true" width="84" height="66" loading="lazy" decoding="async"><span>${line.suffix}</span></h2>${line.text ? `<p class="linea-deplus-texto">${titular(line.text)}</p>` : ''}${line.button ? `<a class="linea-deplus-boton" href="${line.url}">${escape(line.button)}</a>` : ''}</section>`).join('\n');
   const html = lines.length ? `<section class="lineas-deplus" id="lineas-deplus" aria-label="Explora DE+" data-lineas="${lines.length}"><div class="contenedor lineas-deplus-lista">${cards}</div></section>` : '';
   home = home.replace(block, () => `<!-- LINEAS_HOME_START -->\n${html}\n<!-- LINEAS_HOME_END -->`);
   const resource = /<link rel="stylesheet" href="\/assets\/lineas\.css(?:\?[^\"]*)?">/;

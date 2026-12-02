@@ -67,3 +67,5 @@ En el Pages de `Danypv/somosdemas-borradores`, abre **Ciencia en la ciudad · So
 En el Pages de `somosdemas-borradores`, la entrada **Portada · Franja de DE+Lab, Empresas y Campus** administra `content/settings/lineas.json`. Permite editar los textos y botones, reordenar, ocultar o retirar cada línea. Los vaciados y eliminaciones se reflejan tanto en la portada como en el buscador global sin recuperar textos antiguos. Ocultar esta franja no elimina las páginas de las líneas.
 
 La marca utiliza siempre el isotipo oficial blanco y amarillo y las tipografías existentes. Las direcciones están vinculadas a cada línea y no se editan en Pages. Empresas y Campus se mantienen desactivadas hasta disponer de su página. La franja queda entre Novedades y Blog.
+
+En el texto de la franja, un salto de línea separa la presentación en blanco del remate en amarillo. Se edita en el mismo campo de Pages; no requiere HTML.
