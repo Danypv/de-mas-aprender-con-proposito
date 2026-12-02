@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {checkBrand} from './check-brand.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {sharedFooter} from './footer.mjs';
@@ -8,6 +9,7 @@ import {checkPresentacion} from './presentacion.mjs';
 
 const root=path.resolve(process.argv[2]||process.cwd());
 const origin='https://somosdemas.com';
+checkBrand(root);
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/busqueda/manifest.json'),'utf8'));
 const routes=[...new Set(manifest.entries.map(item=>item.url.split('#')[0]))];
 const load=route=>fs.readFileSync(path.join(root,decodeURIComponent(route.slice(1)),'index.html'),'utf8');
