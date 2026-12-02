@@ -1,3 +1,4 @@
+import {visibleLineas} from './home-lineas.mjs';
 import {readLab} from './lab.mjs';
 import { normalizePublicationAuthors } from './authors.mjs';
 import fs from 'node:fs';
@@ -72,6 +73,7 @@ export function searchDocuments(root = process.cwd()) {
   const about = section(home, 'sobre');
   if (!about) throw Error('Búsqueda: no se encuentra la presentación de Sobre DE+');
   add('/#sobre', { title: 'Sobre DE+', summary: 'El proyecto DE+ y sus creadores.' }, 'Proyecto', 'page');
+  for (const line of visibleLineas(root)) add('/#deplus-'+line.id, {title:line.name, summary:line.text}, 'Proyecto', 'page');
   const documents = [];
   for (const record of sources.values()) {
     const route = record.url.split('#')[0];
@@ -80,6 +82,7 @@ export function searchDocuments(root = process.cwd()) {
     const html = fs.readFileSync(file, 'utf8');
     let body;
     if (record.url === '/#sobre') body = `<h1>${escape(record.title)}</h1>${about}`;
+    else if (record.url.startsWith('/#deplus-')) body = `<h1>${escape(record.title)}</h1>${section(home,record.url.slice(2)) || ''}`;
     else if (record.url === '/') body = section(home, 'inicio');
     else if (record.kind === 'tool') body = intro(html) || html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     else if (record.kind === 'catalog') body = intro(html);

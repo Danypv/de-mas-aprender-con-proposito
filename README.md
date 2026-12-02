@@ -60,3 +60,10 @@ El encuadre de las nuevas fotografías es automático por análisis de atención
 ### Textos completos del buscador en Pages
 
 En el Pages de `Danypv/somosdemas-borradores`, abre **Ciencia en la ciudad · Sobre el buscador** (`buscador_sobre`). Sus 16 apartados se editan con formato visual. El publicador copia `content/settings/buscador-sobre.json` a este repositorio y la construcción integrada lo aplica antes de generar la página y el índice global. Una lista o un texto vacío elimina el contenido anterior; el colector no lo restaura. Las cifras y las filas de revistas continúan siendo automáticas. La administración de las tarjetas permanece en **DE+Lab · Proyectos**.
+
+
+### Franja de líneas de DE+ en la portada
+
+En el Pages de `somosdemas-borradores`, la entrada **Portada · Franja de DE+Lab, Empresas y Campus** administra `content/settings/lineas.json`. Permite editar los textos y botones, reordenar, ocultar o retirar cada línea. Los vaciados y eliminaciones se reflejan tanto en la portada como en el buscador global sin recuperar textos antiguos. Ocultar esta franja no elimina las páginas de las líneas.
+
+La marca utiliza siempre el isotipo oficial blanco y amarillo y las tipografías existentes. Las direcciones están vinculadas a cada línea y no se editan en Pages. Empresas y Campus se mantienen desactivadas hasta disponer de su página. La franja queda entre Novedades y Blog.

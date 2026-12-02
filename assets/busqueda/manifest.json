@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "revision": "e915a21cb9c84f07",
-  "bundle": "/assets/busqueda/e915a21cb9c84f07/pagefind.js",
-  "count": 27,
+  "revision": "bf88150c291b9c9b",
+  "bundle": "/assets/busqueda/bf88150c291b9c9b/pagefind.js",
+  "count": 28,
   "publicationCount": 11,
   "entries": [
     {
@@ -166,12 +166,18 @@
       "title": "Sobre DE+",
       "section": "Proyecto",
       "kind": "page"
+    },
+    {
+      "url": "/#deplus-lab",
+      "title": "DE+Lab",
+      "section": "Proyecto",
+      "kind": "page"
     }
   ],
   "files": [
     {
-      "path": "filter/es_56cd69a.pf_filter",
-      "sha256": "1e375d19499f88c5638ec5d3a9bbabbc4dd0bd8f4a6fea7cc06b69e6c7f7f4f1"
+      "path": "filter/es_6c77762.pf_filter",
+      "sha256": "2a7daa638567bdf979f8b12a8450587e2430d085636527a63328da2b71ab37c2"
     },
     {
       "path": "fragment/es_1574f3f.pf_fragment",
@@ -234,6 +240,10 @@
       "sha256": "1b822c6832f5de989912cdd2fbd558384b8efc792b7650b9fb0f4f846a241fe6"
     },
     {
+      "path": "fragment/es_7ff1a06.pf_fragment",
+      "sha256": "91e8325abeca10c7244c74c80e6dac9789116ded968088d95b9b913f0d463f0e"
+    },
+    {
       "path": "fragment/es_95c5783.pf_fragment",
       "sha256": "0d7975e27c5addb36ec87fc34dcd641a9546e9e615feded7af8e45577d36dc67"
     },
@@ -282,12 +292,12 @@
       "sha256": "9f0cd3fda429ce7be6b5f07132724d5c3b4d368ec9ea7fcd285ed29a6ee9e05e"
     },
     {
-      "path": "index/es_83d4954.pf_index",
-      "sha256": "18a25a04362cbf989a84e45e098f8b67cb745d99d4f48c41f5b64ae5949c6b69"
+      "path": "index/es_b5f23de.pf_index",
+      "sha256": "b48609071d6a36cb2b71fa3f8773527de65265ef9236b4fdafadcb6c6783350c"
     },
     {
       "path": "pagefind-entry.json",
-      "sha256": "88968a3bd27879e3aef99f709369a8bb5d3419d895c4c29da03505918db1cb4b"
+      "sha256": "3de53413ef4dd2a3c96ed2c906cfa4dbb24e1bd71f07709d737004e32cf5f4bd"
     },
     {
       "path": "pagefind-highlight.js",
@@ -298,8 +308,8 @@
       "sha256": "4ca50d25bcab9e1c3afbc00ab5f7761114e83c8fc1b83d38655af1558b650c2a"
     },
     {
-      "path": "pagefind.es_48a3886ac8.pf_meta",
-      "sha256": "0c34ea88512d8797b5473e0675ae09efa6f49ed5628add2f8494187c68c3ce19"
+      "path": "pagefind.es_f5bf6ce7e6.pf_meta",
+      "sha256": "31055c946bf0628faccca6cf3405b78af23b20778916cad14d0c8edbb8617399"
     },
     {
       "path": "pagefind.js",

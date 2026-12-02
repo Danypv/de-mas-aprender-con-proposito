@@ -39,7 +39,8 @@
     "build:portada": "node scripts/build-portada.mjs",
     "test:portada": "node scripts/test-portada.mjs",
     "test:presentacion": "node scripts/test-presentacion.mjs",
-    "test:buscador-sobre": "node scripts/test-buscador-sobre.mjs"
+    "test:buscador-sobre": "node scripts/test-buscador-sobre.mjs",
+    "test:lineas": "node scripts/test-home-lineas.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

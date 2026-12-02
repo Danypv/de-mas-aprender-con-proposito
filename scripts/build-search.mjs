@@ -1,3 +1,4 @@
+import {buildHomeLineas} from './home-lineas.mjs';
 import {buildLab,pruneLabImages} from './lab.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ const root = path.resolve(process.argv[2] || process.cwd());
 buildLab(root);
 await buildPortada(root);
 buildPresentacion(root);
+buildHomeLineas(root);
 const images = await buildResponsiveImages(root);
 pruneLabImages(root);
 console.log(`Imágenes adaptables: ${images.images} originales conservados y ${images.optimized} usos actualizados.`);

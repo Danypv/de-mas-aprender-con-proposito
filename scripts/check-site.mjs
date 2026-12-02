@@ -1,3 +1,4 @@
+import {checkHomeLineas} from './home-lineas.mjs';
 import fs from 'node:fs';
 import {checkBrand} from './check-brand.mjs';
 import path from 'node:path';
@@ -35,6 +36,7 @@ for(const route of routes){
 }
 const home=load('/');
 checkPresentacion(root);
+checkHomeLineas(root);
 for(const name of ['post','reading','essay','video','episode','collection','essays','videos','podcast']){
   assert(fs.readFileSync(path.join(root,'templates',name+'.html'),'utf8').split('</head>')[0].includes('href="/assets/bordes.css?'),name+': plantilla sin el estilo común de bordes');
 }

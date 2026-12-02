@@ -1,3 +1,4 @@
+import {updateHomeLineas} from './home-lineas.mjs';
 import {latestCover, versionedAsset} from './latest-covers.mjs';
 import { normalizePublicationAuthors } from './authors.mjs';
 import {buildRelated} from './related.mjs';
@@ -58,6 +59,7 @@ home=updateHomeCollections(home,root);
 home=updateHomeEssays(home,root);
 home=updateHomeBlog(home,root);
 home=updateHomeMedia(home,root);
+home=updateHomeLineas(home,root);
 fs.writeFileSync(homePath,home);console.log(`${latest.length} novedades generadas; solo contenidos publicados.`);
 
 console.log(`${buildRedirects(root)} redirecciones generadas.`);

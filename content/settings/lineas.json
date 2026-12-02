@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "lines": [
+    {
+      "id": "lab",
+      "enabled": true,
+      "text": "Ideas que se convierten en herramientas para aprender y explorar.",
+      "button": "Explorar DE+Lab"
+    },
+    {
+      "id": "empresas",
+      "enabled": false,
+      "text": "",
+      "button": ""
+    },
+    {
+      "id": "campus",
+      "enabled": false,
+      "text": "",
+      "button": ""
+    }
+  ]
+}
