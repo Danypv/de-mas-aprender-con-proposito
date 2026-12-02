@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": "44afcd3f4cd4b250",
-  "bundle": "/assets/busqueda/44afcd3f4cd4b250/pagefind.js",
+  "revision": "e915a21cb9c84f07",
+  "bundle": "/assets/busqueda/e915a21cb9c84f07/pagefind.js",
   "count": 27,
   "publicationCount": 11,
   "entries": [
@@ -79,7 +79,7 @@
     },
     {
       "url": "/lab/",
-      "title": "DE+Lab · Ideas que se convierten en herramientas",
+      "title": "DE+Lab · Ideas que se convierten en herramientas.",
       "section": "Proyecto",
       "kind": "page"
     },
@@ -170,8 +170,8 @@
   ],
   "files": [
     {
-      "path": "filter/es_dcfd5f6.pf_filter",
-      "sha256": "b087fdba46df7f3d7dd948b6dbbe5741a70c885722b23a52bbdd32543f2c24e2"
+      "path": "filter/es_56cd69a.pf_filter",
+      "sha256": "1e375d19499f88c5638ec5d3a9bbabbc4dd0bd8f4a6fea7cc06b69e6c7f7f4f1"
     },
     {
       "path": "fragment/es_1574f3f.pf_fragment",
@@ -200,6 +200,10 @@
     {
       "path": "fragment/es_33142dc.pf_fragment",
       "sha256": "8255d60bf9254e02e42d80f5fc2125f67621324d72d2f8e62138ba5200c574aa"
+    },
+    {
+      "path": "fragment/es_4af2ca9.pf_fragment",
+      "sha256": "0bd2ca67090794ddafd48953c2585d8588c3d8f4203df7a4ad246b1d69590d2c"
     },
     {
       "path": "fragment/es_5402630.pf_fragment",
@@ -262,10 +266,6 @@
       "sha256": "9af372dd7d328793459c43b8c242e039e6a25a24b9de313a9f0a605a098c5b0c"
     },
     {
-      "path": "fragment/es_cf78b58.pf_fragment",
-      "sha256": "1d1b892c36e4d05920c6d1b86845150dd7a8e27aa28b61be28f188090e82f9c6"
-    },
-    {
       "path": "fragment/es_d8ff6a4.pf_fragment",
       "sha256": "a3c6fedd5f69f758dd43e53974d33ee91289f60ce6e1df6f6e297e64f7a2b8d3"
     },
@@ -282,12 +282,12 @@
       "sha256": "9f0cd3fda429ce7be6b5f07132724d5c3b4d368ec9ea7fcd285ed29a6ee9e05e"
     },
     {
-      "path": "index/es_41d67a7.pf_index",
-      "sha256": "11f222c16c23dbd4cf1fb77babfaaf04cf9e7e4881d6830d0e2ca757eb054756"
+      "path": "index/es_83d4954.pf_index",
+      "sha256": "18a25a04362cbf989a84e45e098f8b67cb745d99d4f48c41f5b64ae5949c6b69"
     },
     {
       "path": "pagefind-entry.json",
-      "sha256": "26408bce3ee8b1268bba7192d7544419cc568ab36089401f6f011b975435687d"
+      "sha256": "88968a3bd27879e3aef99f709369a8bb5d3419d895c4c29da03505918db1cb4b"
     },
     {
       "path": "pagefind-highlight.js",
@@ -298,8 +298,8 @@
       "sha256": "4ca50d25bcab9e1c3afbc00ab5f7761114e83c8fc1b83d38655af1558b650c2a"
     },
     {
-      "path": "pagefind.es_4db8d7aeeb.pf_meta",
-      "sha256": "51e835ab4c90c9e91f57a7efa316e16f8703c4bb3e7e04312c228d00a571895a"
+      "path": "pagefind.es_48a3886ac8.pf_meta",
+      "sha256": "0c34ea88512d8797b5473e0675ae09efa6f49ed5628add2f8494187c68c3ce19"
     },
     {
       "path": "pagefind.js",
