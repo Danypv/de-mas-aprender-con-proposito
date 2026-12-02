@@ -13,11 +13,11 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 function pagePath(address) {
   const url = new URL(address);
   const decoded = decodeURIComponent(url.pathname);
-  if (url.origin !== origin || url.search || url.hash || !decoded.endsWith('/')
+  if (url.origin !== origin || url.search || url.hash || (!decoded.endsWith('/') && !decoded.endsWith('.html'))
       || decoded.includes('\\') || decoded.split('/').some(part => part === '..')) {
     throw Error(`IndexNow: dirección pública no válida: ${address}`);
   }
-  return path.posix.join(decoded.slice(1), 'index.html');
+  return decoded.endsWith('.html') ? decoded.slice(1) : path.posix.join(decoded.slice(1), 'index.html');
 }
 
 export function readSnapshot(readFile) {

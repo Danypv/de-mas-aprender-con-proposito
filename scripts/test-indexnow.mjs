@@ -8,9 +8,9 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'demas-indexnow-'));
 const origin = 'https://somosdemas.com';
 const key = '0123456789abcdef0123456789abcdef';
 const routes = ['/', '/blog/prueba/', '/ensayos/prueba/', '/lecturas/textos/prueba/',
-  '/videos/prueba/', '/podcast/series/prueba/', '/podcast/episodios/prueba/'];
+  '/lab/', '/lab/ciencia-en-la-ciudad/', '/lab/ciencia-en-la-ciudad/metodo.html', '/videos/prueba/', '/podcast/series/prueba/', '/podcast/episodios/prueba/'];
 const files = new Map();
-const pageFile = url => path.posix.join(decodeURIComponent(new URL(url).pathname).slice(1), 'index.html');
+const pageFile = url => { const pathname=decodeURIComponent(new URL(url).pathname); return pathname.endsWith('.html') ? pathname.slice(1) : path.posix.join(pathname.slice(1), 'index.html'); };
 const readFile = file => {
   if (!files.has(file)) throw Object.assign(Error(`Ausente: ${file}`), { code: 'ENOENT' });
   return Buffer.from(files.get(file));

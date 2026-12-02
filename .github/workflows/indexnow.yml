@@ -1,12 +1,20 @@
 name: Avisar cambios publicados a IndexNow
 
 on:
-  push:
+  workflow_run:
+    workflows: ['Publicar DE+ con Ciencia en la ciudad']
+    types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_id:
+        description: Ejecución publicada (vacío busca la última con paquete disponible)
+        required: false
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: indexnow-publicaciones
@@ -14,28 +22,75 @@ concurrency:
 
 jobs:
   notify:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
     env:
       INDEXNOW_STATE_FILE: ${{ github.workspace }}/.indexnow-state/state.json
     steps:
-      - name: Leer los cambios que se van a publicar
+      - name: Leer el comprobador de la publicación
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Seleccionar el paquete realmente publicado
+        id: package
+        uses: actions/github-script@v7
+        env:
+          REQUESTED_RUN: ${{ inputs.run_id }}
+        with:
+          script: |
+            let candidates = [];
+            if (context.payload.workflow_run) candidates = [context.payload.workflow_run];
+            else if (process.env.REQUESTED_RUN) {
+              if (!/^\d+$/.test(process.env.REQUESTED_RUN)) throw Error('Identificador de ejecución no válido.');
+              candidates = [(await github.rest.actions.getWorkflowRun({...context.repo, run_id: Number(process.env.REQUESTED_RUN)})).data];
+            } else {
+              candidates = (await github.rest.actions.listWorkflowRuns({...context.repo, workflow_id: 'publicar-lab.yml', status: 'success', per_page: 30})).data.workflow_runs;
+            }
+            for (const run of candidates) {
+              if (run.head_branch !== 'main' || run.conclusion !== 'success' || run.path !== '.github/workflows/publicar-lab.yml') continue;
+              const artifacts = (await github.rest.actions.listWorkflowRunArtifacts({...context.repo, run_id: run.id})).data.artifacts
+                .filter(a => !a.expired && a.name.startsWith('github-pages'))
+                .sort((a,b) => b.id - a.id);
+              if (!artifacts.length) continue;
+              core.setOutput('run', String(run.id));
+              core.setOutput('artifact', artifacts[0].name);
+              return;
+            }
+            core.notice('Esta ejecución no publicó un paquete nuevo; no hay avisos que enviar.');
       - name: Preparar Node
+        if: steps.package.outputs.artifact != ''
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Descargar el paquete del despliegue terminado
+        if: steps.package.outputs.artifact != ''
+        uses: actions/download-artifact@v5
+        with:
+          name: ${{ steps.package.outputs.artifact }}
+          run-id: ${{ steps.package.outputs.run }}
+          github-token: ${{ github.token }}
+          path: .published-package
+      - name: Abrir la versión desplegada
+        if: steps.package.outputs.artifact != ''
+        run: |
+          mkdir -p .published-site
+          tar -xf .published-package/artifact.tar -C .published-site
       - name: Recuperar el último envío aceptado
+        if: steps.package.outputs.artifact != ''
         uses: actions/checkout@v4
         with:
           ref: indexnow-state
           path: .indexnow-state
       - name: Comprobar publicación y avisar los cambios
-        run: node scripts/notify-indexnow.mjs
+        if: steps.package.outputs.artifact != ''
+        working-directory: .published-site
+        run: node ../scripts/notify-indexnow.mjs
       - name: Guardar el último envío aceptado
+        if: steps.package.outputs.artifact != ''
         working-directory: .indexnow-state
         run: |
           git add state.json
