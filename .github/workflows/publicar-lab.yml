@@ -144,3 +144,45 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: ${{ needs.construir.outputs.paquete }}
+
+  avisar_indexnow:
+    name: Avisar la publicación confirmada a IndexNow
+    needs: [revisar, construir, publicar]
+    if: needs.revisar.outputs.activo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      INDEXNOW_STATE_FILE: ${{ github.workspace }}/.indexnow-state/state.json
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v5
+        with:
+          name: ${{ needs.construir.outputs.paquete }}
+          path: .published-package
+      - name: Abrir el paquete que acaba de publicarse
+        run: |
+          mkdir -p .published-site
+          tar -xf .published-package/artifact.tar -C .published-site
+      - name: Recuperar el último envío aceptado
+        uses: actions/checkout@v4
+        with:
+          ref: indexnow-state
+          path: .indexnow-state
+      - name: Comprobar la web publicada y enviar las novedades
+        working-directory: .published-site
+        run: node ../scripts/notify-indexnow.mjs
+      - name: Registrar el aviso aceptado
+        working-directory: .indexnow-state
+        run: |
+          git add state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "DE+ IndexNow"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Registrar avisos aceptados de IndexNow"
+          git push origin HEAD:indexnow-state

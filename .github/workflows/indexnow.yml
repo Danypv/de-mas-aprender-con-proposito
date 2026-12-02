@@ -1,10 +1,6 @@
 name: Avisar cambios publicados a IndexNow
 
 on:
-  workflow_run:
-    workflows: ['Publicar DE+ con Ciencia en la ciudad']
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       run_id:
