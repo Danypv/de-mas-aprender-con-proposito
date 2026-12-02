@@ -32,6 +32,9 @@ export function buildLab(root){const data=readLab(root);if(!data)return;validate
  if(!html.includes('<!-- lab-projects:start -->'))html=html.replace(/\s*<article class="lab-proyecto"[\s\S]*?<\/article>/g,'').replace(/(\s*<\/div>\s*<\/section>\s*<section class="lab-acerca")/,'\n<!-- lab-projects:start --><!-- lab-projects:end -->$1');
  html=html.replace(/<!-- lab-projects:start -->[\s\S]*?<!-- lab-projects:end -->/,`<!-- lab-projects:start -->${cards}<!-- lab-projects:end -->`);
  html=html.replace(/(<h1 id="lab-titulo">)[\s\S]*?(<\/h1>)/,`$1${escape(data.hero_start)} <span>${escape(data.hero_accent)}</span>$2`);
+ const names=data.projects.filter(p=>p.enabled!==false).map(p=>String(p.title||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+ const description='El laboratorio de desarrollos de DE+.'+(names.length?' Conoce '+names.join(', ')+'.':'');
+ html=html.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(")/g,(_,a,b)=>a+escape(description)+b);
  const pageTitle='DE+Lab · '+(data.hero_start||'')+' '+(data.hero_accent||'');
  html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(pageTitle)}</title>`).replace(/(<meta property="og:title" content=")[^"]*(")/,`$1${escape(pageTitle)}$2`);
  fs.writeFileSync(file,html);
