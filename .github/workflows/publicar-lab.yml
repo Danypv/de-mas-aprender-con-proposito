@@ -44,7 +44,7 @@ jobs:
             core.setOutput('datos', data.data.commit.sha);
             let previous = {};
             try {
-              const response = await fetch('https://somosdemas.com/lab/ciencia-en-la-ciudad/publicacion.json?t=' + Date.now(), {signal: AbortSignal.timeout(20000)});
+              const response = await fetch('https://somosdemas.com/lab/publicacion.json?t=' + Date.now(), {signal: AbortSignal.timeout(20000)});
               if (response.ok) previous = await response.json();
             } catch (error) { core.info('Se comprobará la construcción completa: ' + error.message); }
             const changed = previous.principal !== context.sha || previous.buscador !== source.data.commit.sha || previous.datos !== data.data.commit.sha;

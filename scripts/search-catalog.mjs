@@ -43,10 +43,6 @@ export function searchDocuments(root = process.cwd()) {
   const publications = [...sources.keys()];
   add('/', { title: 'DE+ · Aprender con propósito' }, 'Proyecto', 'page');
   if(fs.existsSync(path.join(root,'lab/index.html'))) add('/lab/', { title: readLab(root) ? 'DE+Lab · '+readLab(root).hero_start+' '+readLab(root).hero_accent : 'DE+Lab · Ideas que se convierten en herramientas', summary: 'El laboratorio de desarrollos de DE+.' }, 'Proyecto', 'page');
-  if(fs.existsSync(path.join(root,'lab/ciencia-en-la-ciudad/index.html'))){
-    add('/lab/ciencia-en-la-ciudad/', {title:'Ciencia en la ciudad',summary:'Buscador de publicaciones académicas de Medellín y sus alrededores.'}, 'DE+Lab', 'tool');
-    add('/lab/ciencia-en-la-ciudad/metodo.html', {title:'Sobre el buscador',summary:'Revistas incluidas y método de Ciencia en la ciudad.'}, 'DE+Lab', 'tool');
-  }
   add('/blog/', { title: 'Blog' }, 'Blog', 'catalog');
   if(fs.existsSync(path.join(root,'ensayos/index.html'))) add('/ensayos/', {title:'Ensayos',summary:'Textos que desarrollan ideas y abren preguntas.'}, 'Ensayos', 'catalog');
   add('/lecturas/', { title: 'Lecturas selectas' }, 'Lecturas selectas', 'catalog');
@@ -61,6 +57,14 @@ export function searchDocuments(root = process.cwd()) {
     if (url.origin !== origin) throw Error('Búsqueda: el sitemap contiene una dirección ajena al sitio');
     return url.pathname;
   }));
+  for(const url of routes){
+    if(!url.startsWith('/lab/') || sources.has(url))continue;
+    const file=url.endsWith('.html')?path.join(root,url.slice(1)):path.join(root,url.slice(1),'index.html');
+    const html=fs.readFileSync(file,'utf8');
+    const title=textOnly(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]||'DE+Lab');
+    const summary=html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'';
+    add(url,{title,summary},'DE+Lab','tool');
+  }
   for (const url of sources.keys()) if (!routes.has(url)) throw Error(`Búsqueda: falta ${url} en el sitemap`);
   for (const url of routes) if (!sources.has(url)) throw Error(`Búsqueda: falta clasificar la página pública ${url}`);
 

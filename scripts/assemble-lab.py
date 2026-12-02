@@ -76,9 +76,32 @@ def assemble(main: Path, search: Path, output: Path, versions: dict):
         if url not in existing:
             entry = ET.SubElement(sitemap.getroot(), f"{{{NS}}}url")
             ET.SubElement(entry, f"{{{NS}}}loc").text = url
+    if catalog is not None:
+        active_routes = {p.get('url', '') for p in catalog['projects'] if p.get('enabled', True)}
+        for folder in (output / 'lab').iterdir():
+            if not folder.is_dir():
+                continue
+            prefix = '/lab/' + folder.name + '/'
+            if not any(route.startswith(prefix) for route in active_routes):
+                shutil.rmtree(folder)
+                for entry in list(sitemap.getroot()):
+                    loc = entry.find(f'{{{NS}}}loc')
+                    if loc is not None and loc.text.startswith(ORIGIN + prefix):
+                        sitemap.getroot().remove(entry)
+                continue
+            for page in folder.rglob('*.html'):
+                relative = '/' + page.relative_to(output).as_posix()
+                route = relative.removesuffix('index.html') if page.name == 'index.html' else relative
+                url = ORIGIN + route
+                if url not in {node.text for node in sitemap.findall(f'.//{{{NS}}}loc')}:
+                    entry = ET.SubElement(sitemap.getroot(), f'{{{NS}}}url')
+                    ET.SubElement(entry, f'{{{NS}}}loc').text = url
     sitemap.write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-    (target / "publicacion.json").write_text(json.dumps({**versions, "publicaciones": summary["publicaciones"]}))
-    if not visible:
+    publication = json.dumps({**versions, "publicaciones": summary["publicaciones"]})
+    (output / 'lab/publicacion.json').write_text(publication)
+    if visible:
+        (target / 'publicacion.json').write_text(publication)
+    if not visible and target.exists():
         shutil.rmtree(target)
     (output / ".nojekyll").touch()
     print(f"Integración lista: {summary['publicaciones']} publicaciones en {ORIGIN}{ROUTE}")
