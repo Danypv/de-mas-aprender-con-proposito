@@ -89,6 +89,7 @@ jobs:
           npm ci --ignore-scripts
           npm run check:site
           npm run test:buscador-sobre
+          npm run test:lineas
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
