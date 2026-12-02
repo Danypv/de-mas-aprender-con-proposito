@@ -88,6 +88,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run check:site
+          npm run test:buscador-sobre
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -101,6 +102,10 @@ jobs:
           python herramientas/restaurar_cosecha.py datos
           python -m unittest discover -s pruebas -t .
           node --test
+          # La edición de Pages en DE+ es la fuente completa, también para vaciados y bajas.
+          if [ -f ../principal/content/settings/buscador-sobre.json ]; then
+            cp ../principal/content/settings/buscador-sobre.json config/sobre.json
+          fi
           python -u -m cosechador.construir_indice
       - name: Integrar el buscador y comprobar todos sus fragmentos
         env:

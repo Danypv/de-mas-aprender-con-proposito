@@ -55,3 +55,8 @@ El cambio entre imágenes usa un fundido de 1,2 segundos. El control de pausa ap
 `npm run test:portada` comprueba los dos modos, los encuadres, la carga diferida, la pausa y las sustituciones. `check:site` valida los archivos y la correspondencia con la configuración publicada.
 
 El encuadre de las nuevas fotografías es automático por análisis de atención visual, tanto en computador como en teléfono. Las cariátides iniciales conservan su composición. Al quitar una foto de la lista y publicar, se eliminan sus originales gestionados y sus versiones si no están referenciados en otra publicación; las nuevas subidas aún no incorporadas a la lista se conservan. La limpieza del editor se confirma con un commit y no reescribe el historial. Una lista vacía conserva la franja y sus textos sobre el fondo de marca.
+
+
+### Textos completos del buscador en Pages
+
+En el Pages de `Danypv/somosdemas-borradores`, abre **Ciencia en la ciudad · Sobre el buscador** (`buscador_sobre`). Sus 16 apartados se editan con formato visual. El publicador copia `content/settings/buscador-sobre.json` a este repositorio y la construcción integrada lo aplica antes de generar la página y el índice global. Una lista o un texto vacío elimina el contenido anterior; el colector no lo restaura. Las cifras y las filas de revistas continúan siendo automáticas. La administración de las tarjetas permanece en **DE+Lab · Proyectos**.
