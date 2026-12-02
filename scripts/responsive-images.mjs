@@ -23,7 +23,7 @@ function pages(root) {
   return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
     const url = new URL(loc.replaceAll('&amp;', '&'));
     if (url.origin !== origin) throw Error('Imágenes: el sitemap contiene una dirección ajena a DE+.');
-    const file = path.resolve(root, '.' + decodeURIComponent(url.pathname), 'index.html');
+    const file = url.pathname.endsWith('.html') ? path.resolve(root, '.' + decodeURIComponent(url.pathname)) : path.resolve(root, '.' + decodeURIComponent(url.pathname), 'index.html');
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) throw Error('Imágenes: falta una página del sitemap.');
     return { url, file };
   });

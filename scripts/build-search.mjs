@@ -1,3 +1,4 @@
+import {buildLab,pruneLabImages} from './lab.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -9,9 +10,11 @@ import { buildPortada } from './portada.mjs';
 import { buildPresentacion } from './presentacion.mjs';
 
 const root = path.resolve(process.argv[2] || process.cwd());
+buildLab(root);
 await buildPortada(root);
 buildPresentacion(root);
 const images = await buildResponsiveImages(root);
+pruneLabImages(root);
 console.log(`Imágenes adaptables: ${images.images} originales conservados y ${images.optimized} usos actualizados.`);
 const { documents, publications } = searchDocuments(root);
 const engineVersion = JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.resolve('pagefind')),'utf8')).version;

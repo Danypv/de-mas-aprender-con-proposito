@@ -1,0 +1,20 @@
+{
+  "hero_start": "Ideas que se convierten en",
+  "hero_accent": "herramientas.",
+  "projects": [
+    {
+      "id": "ciencia-en-la-ciudad",
+      "enabled": true,
+      "title": "Ciencia\nen la ciudad",
+      "category": "Conocimiento abierto",
+      "status": "Disponible",
+      "label": "Buscador de revistas · Medellín",
+      "opening": "Una puerta de entrada al conocimiento que se publica en Medellín.",
+      "description": "Un buscador que reúne las revistas de la ciudad para facilitar la consulta de sus publicaciones y descubrir nuevas lecturas.",
+      "image": "/assets/imagenes/lab/ciencia-en-la-ciudad-800.webp",
+      "image_alt": "Vista del centro de Medellín, con edificios históricos y una plaza arbolada, enmarcada en amarillo y acompañada de una lupa.",
+      "url": "/lab/ciencia-en-la-ciudad/",
+      "button": "Explorar el proyecto"
+    }
+  ]
+}

@@ -108,8 +108,16 @@ jobs:
           SOURCE_SHA: ${{ needs.revisar.outputs.codigo }}
           DATA_SHA: ${{ needs.revisar.outputs.datos }}
         run: |
+          node principal/scripts/test-lab.mjs
           python principal/scripts/test-assemble-lab.py
           python principal/scripts/assemble-lab.py --main principal --search buscador/sitio --output _site --main-sha "$MAIN_SHA" --source-sha "$SOURCE_SHA" --data-sha "$DATA_SHA"
+      - name: Regenerar el buscador global con las altas y bajas de DE+Lab
+        run: |
+          cp -R principal/content _site/content
+          cp -R principal/templates _site/templates
+          node principal/scripts/build-search.mjs _site
+          node principal/scripts/check-search.mjs _site
+          rm -rf _site/content _site/templates
       - name: Comprobar marca y direcciones del paquete final
         run: node principal/scripts/check-brand.mjs _site
       - name: Identificar el paquete de esta construcción

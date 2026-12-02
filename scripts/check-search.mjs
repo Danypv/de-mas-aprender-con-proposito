@@ -11,7 +11,7 @@ if (JSON.stringify(expected)!==JSON.stringify(actual) || manifest.count!==expect
 if (!/^\/assets\/busqueda\/[a-f0-9]{16}\/pagefind\.js$/.test(manifest.bundle)) throw Error('Ruta del buscador no válida');
 const entry = JSON.parse(fs.readFileSync(path.join(root,path.dirname(manifest.bundle),'pagefind-entry.json'),'utf8'));
 if (entry.languages?.es?.page_count!==expected.length) throw Error('El índice no coincide con el catálogo de publicaciones');
-const files = new Set(documents.map(item=>path.join(root,decodeURIComponent(item.url.split('#')[0].slice(1)),'index.html')));
+const files = new Set(documents.filter(item=>item.kind!=='tool').map(item=>path.join(root,decodeURIComponent(item.url.split('#')[0].slice(1)),'index.html')));
 for (const file of files) {
   const html=fs.readFileSync(file,'utf8');
   if (!html.includes('href="/assets/buscar.css"') || !html.includes('src="/assets/buscar.js" type="module"')) throw Error(`Falta el acceso al buscador en ${file}`);

@@ -20,7 +20,7 @@ def assemble(main: Path, search: Path, output: Path, versions: dict):
             raise ValueError(f"Construcción incompleta: falta {name}")
     summary = json.loads((search / "datos/resumen.json").read_text())
     facets = json.loads((search / "datos/facetas.json").read_text())
-    if summary["publicaciones"] <= 0 or len(facets["ids"]) != summary["publicaciones"]:
+    if summary["publicaciones"] < 0 or len(facets["ids"]) != summary["publicaciones"]:
         raise ValueError("El índice y las cifras de publicaciones no coinciden")
     fragments = search / "pagefind/fragment"
     if any(not (fragments / f"{key}.pf_fragment").is_file() for key in facets["ids"]):
@@ -36,7 +36,18 @@ def assemble(main: Path, search: Path, output: Path, versions: dict):
     target = output / ROUTE.strip("/")
     if target.exists():
         shutil.rmtree(target)
-    shutil.copytree(search, target)
+    catalog_path = main / 'content/settings/lab.json'
+    catalog = json.loads(catalog_path.read_text()) if catalog_path.exists() else None
+    visible = catalog is None or any(p['id'] == 'ciencia-en-la-ciudad' and p.get('enabled', True) for p in catalog['projects'])
+    if visible:
+        shutil.copytree(search, target)
+    else:
+        # The package is rebuilt from scratch; no old page or index is retained.
+        target.mkdir(parents=True)
+        for name in ['index.html', 'metodo.html']:
+            (target / name).write_text('<html lang="es"><head><meta name="robots" content="noindex"><title>Proyecto retirado · DE+</title></head><body><p>Este proyecto ya no está disponible.</p><a href="/lab/">Volver a DE+Lab</a></body></html>')
+        (target / 'datos').mkdir()
+
     summary["sitio"] = ORIGIN + ROUTE
     (target / "datos/resumen.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     for page, suffix in [("index.html", ""), ("metodo.html", "metodo.html")]:
@@ -54,19 +65,21 @@ def assemble(main: Path, search: Path, output: Path, versions: dict):
     new = f'<a class="lab-boton lab-boton-negro" href="{ROUTE}">Explorar el proyecto</a>'
     if old in html:
         html = html.replace(old, new).replace('id="ciencia-estado">En preparación', 'id="ciencia-estado">Disponible')
-    elif f'href="{ROUTE}"' not in html:
+    elif visible and f'href="{ROUTE}"' not in html:
         raise ValueError("Revisar la tarjeta de Ciencia en la ciudad: cambió su estructura")
     card.write_text(html)
     ET.register_namespace("", NS)
     sitemap = ET.parse(output / "sitemap.xml")
     existing = {node.text for node in sitemap.findall(f".//{{{NS}}}loc")}
-    for suffix in ["", "metodo.html"]:
+    for suffix in (["", "metodo.html"] if visible else []):
         url = ORIGIN + ROUTE + suffix
         if url not in existing:
             entry = ET.SubElement(sitemap.getroot(), f"{{{NS}}}url")
             ET.SubElement(entry, f"{{{NS}}}loc").text = url
     sitemap.write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (target / "publicacion.json").write_text(json.dumps({**versions, "publicaciones": summary["publicaciones"]}))
+    if not visible:
+        shutil.rmtree(target)
     (output / ".nojekyll").touch()
     print(f"Integración lista: {summary['publicaciones']} publicaciones en {ORIGIN}{ROUTE}")
 

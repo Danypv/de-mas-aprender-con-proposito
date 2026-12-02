@@ -53,6 +53,14 @@ class Integration(unittest.TestCase):
             module.assemble(self.main, self.search, self.output, self.versions)
         self.assertEqual((self.output / "index.html").read_text(), "Versión anterior")
 
+    def test_withdrawn_project_removes_page_and_sitemap(self):
+        (self.main / 'content/settings').mkdir(parents=True)
+        (self.main / 'content/settings/lab.json').write_text('{"projects": []}')
+        (self.main / 'lab/index.html').write_text('<html><head></head><body>DE+Lab</body></html>')
+        module.assemble(self.main, self.search, self.output, self.versions)
+        self.assertFalse((self.output / 'lab/ciencia-en-la-ciudad').exists())
+        self.assertNotIn(module.ORIGIN + module.ROUTE, (self.output / 'sitemap.xml').read_text())
+
     def test_inconsistent_count_is_rejected(self):
         (self.search / "datos/facetas.json").write_text('{"ids": []}')
         with self.assertRaisesRegex(ValueError, "no coinciden"):

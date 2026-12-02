@@ -1,3 +1,4 @@
+import {readLab} from './lab.mjs';
 import { normalizePublicationAuthors } from './authors.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,7 +42,11 @@ export function searchDocuments(root = process.cwd()) {
   }
   const publications = [...sources.keys()];
   add('/', { title: 'DE+ · Aprender con propósito' }, 'Proyecto', 'page');
-  if(fs.existsSync(path.join(root,'lab/index.html'))) add('/lab/', { title: 'DE+Lab · Ideas que se convierten en herramientas', summary: 'El laboratorio de desarrollos de DE+. Conoce Ciencia en la ciudad, nuestro buscador de revistas de Medellín.' }, 'Proyecto', 'page');
+  if(fs.existsSync(path.join(root,'lab/index.html'))) add('/lab/', { title: readLab(root) ? 'DE+Lab · '+readLab(root).hero_start+' '+readLab(root).hero_accent : 'DE+Lab · Ideas que se convierten en herramientas', summary: 'El laboratorio de desarrollos de DE+.' }, 'Proyecto', 'page');
+  if(fs.existsSync(path.join(root,'lab/ciencia-en-la-ciudad/index.html'))){
+    add('/lab/ciencia-en-la-ciudad/', {title:'Ciencia en la ciudad',summary:'Buscador de publicaciones académicas de Medellín y sus alrededores.'}, 'DE+Lab', 'tool');
+    add('/lab/ciencia-en-la-ciudad/metodo.html', {title:'Sobre el buscador',summary:'Revistas incluidas y método de Ciencia en la ciudad.'}, 'DE+Lab', 'tool');
+  }
   add('/blog/', { title: 'Blog' }, 'Blog', 'catalog');
   if(fs.existsSync(path.join(root,'ensayos/index.html'))) add('/ensayos/', {title:'Ensayos',summary:'Textos que desarrollan ideas y abren preguntas.'}, 'Ensayos', 'catalog');
   add('/lecturas/', { title: 'Lecturas selectas' }, 'Lecturas selectas', 'catalog');
@@ -66,12 +71,13 @@ export function searchDocuments(root = process.cwd()) {
   const documents = [];
   for (const record of sources.values()) {
     const route = record.url.split('#')[0];
-    const file = path.join(root, decodeURIComponent(route.slice(1)), 'index.html');
+    const file = route.endsWith('.html') ? path.join(root,route.slice(1)) : path.join(root, decodeURIComponent(route.slice(1)), 'index.html');
     if (!fs.existsSync(file)) throw Error(`Búsqueda: genera primero ${route}`);
     const html = fs.readFileSync(file, 'utf8');
     let body;
     if (record.url === '/#sobre') body = `<h1>${escape(record.title)}</h1>${about}`;
     else if (record.url === '/') body = section(home, 'inicio');
+    else if (record.kind === 'tool') body = intro(html) || html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     else if (record.kind === 'catalog') body = intro(html);
     else if (record.kind === 'series') body = `${intro(html) || ''}<p>${escape(record.author)}</p>${markdown.render(record.seriesBody || '')}${referencesBlock(record.seriesReferences)}`;
     else {
