@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function readLab(root){const p=path.join(root,'content/settings/lab.json');return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):null;}
+export function readLab(root){const p=path.join(root,'content/settings/lab.json');if(!fs.existsSync(p))return null;const data=JSON.parse(fs.readFileSync(p,'utf8'));data.projects??=[];return data;}
 export function syncLab(editor,site){
  const source=path.join(editor,'content/settings/lab.json'),target=path.join(site,'content/settings/lab.json');
  if(!fs.existsSync(source)){if(fs.existsSync(target))fs.writeFileSync(target,JSON.stringify({...readLab(site),projects:[]}));return;}
  const data=readLab(editor);validate(data);
  for(const p of data.projects){if(!p.image)continue;const rel=p.image.slice(1),from=path.join(editor,rel),to=path.join(site,rel);if(fs.existsSync(from)){fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(from,to);}else if(!fs.existsSync(to))throw Error('DE+Lab: imagen inexistente '+p.image);}
- fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(source,target);
+ fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,JSON.stringify(data,null,2)+'\n');
 }
 function validate(data){
  if(!Array.isArray(data.projects))throw Error('DE+Lab: falta la lista de proyectos');
@@ -32,7 +32,7 @@ export function buildLab(root){const data=readLab(root);if(!data)return;validate
  if(!html.includes('<!-- lab-projects:start -->'))html=html.replace(/\s*<article class="lab-proyecto"[\s\S]*?<\/article>/g,'').replace(/(\s*<\/div>\s*<\/section>\s*<section class="lab-acerca")/,'\n<!-- lab-projects:start --><!-- lab-projects:end -->$1');
  html=html.replace(/<!-- lab-projects:start -->[\s\S]*?<!-- lab-projects:end -->/,`<!-- lab-projects:start -->${cards}<!-- lab-projects:end -->`);
  html=html.replace(/(<h1 id="lab-titulo">)[\s\S]*?(<\/h1>)/,`$1${escape(data.hero_start)} <span>${escape(data.hero_accent)}</span>$2`);
- const pageTitle='DE+Lab · '+data.hero_start+' '+data.hero_accent;
+ const pageTitle='DE+Lab · '+(data.hero_start||'')+' '+(data.hero_accent||'');
  html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(pageTitle)}</title>`).replace(/(<meta property="og:title" content=")[^"]*(")/,`$1${escape(pageTitle)}$2`);
  fs.writeFileSync(file,html);
 }

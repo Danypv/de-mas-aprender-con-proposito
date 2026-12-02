@@ -38,7 +38,7 @@ def assemble(main: Path, search: Path, output: Path, versions: dict):
         shutil.rmtree(target)
     catalog_path = main / 'content/settings/lab.json'
     catalog = json.loads(catalog_path.read_text()) if catalog_path.exists() else None
-    visible = catalog is None or any(p['id'] == 'ciencia-en-la-ciudad' and p.get('enabled', True) for p in catalog['projects'])
+    visible = catalog is None or any(p['id'] == 'ciencia-en-la-ciudad' and p.get('enabled', True) for p in (catalog.get('projects') or []))
     if visible:
         shutil.copytree(search, target)
     else:
@@ -77,7 +77,7 @@ def assemble(main: Path, search: Path, output: Path, versions: dict):
             entry = ET.SubElement(sitemap.getroot(), f"{{{NS}}}url")
             ET.SubElement(entry, f"{{{NS}}}loc").text = url
     if catalog is not None:
-        active_routes = {p.get('url', '') for p in catalog['projects'] if p.get('enabled', True)}
+        active_routes = {p.get('url', '') for p in (catalog.get('projects') or []) if p.get('enabled', True)}
         for folder in (output / 'lab').iterdir():
             if not folder.is_dir():
                 continue
