@@ -136,6 +136,29 @@ jobs:
           node principal/scripts/build-search.mjs _site
           node principal/scripts/check-search.mjs _site
           rm -rf _site/content _site/templates
+      - name: Comprobar análisis móvil de Filosofía
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python -m http.server 8765 --directory _site >/tmp/deplus-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for width in (320, 375, 390, 430, 768):
+                  page = browser.new_page(viewport={"width":width,"height":844}, is_mobile=True, has_touch=True)
+                  page.goto("http://localhost:8765/lab/ciencia-en-la-ciudad/?q=Filosof%C3%ADa")
+                  page.locator("#resultados .resultado").first.wait_for(timeout=120000)
+                  panel = page.locator("details.panel-consulta").filter(has=page.get_by_text("Analizar los resultados",exact=True))
+                  panel.locator("summary").click()
+                  page.locator("#por-anio .barra").first.wait_for()
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"Desbordamiento de página a {width}px"
+                  assert panel.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1"), f"Desbordamiento de análisis a {width}px"
+                  assert page.locator(".introduccion").evaluate("(e) => getComputedStyle(e).backgroundColor") in ("rgb(0, 0, 0)", "rgb(17, 17, 17)"), "Franja principal no negra"
+                  assert page.locator(".introduccion").evaluate("(e) => e.nextElementSibling.matches('.rutas-academicas')"), "Orden de navegación incorrecto"
+                  page.close()
+              browser.close()
+          PY
       - name: Comprobar marca y direcciones del paquete final
         run: node principal/scripts/check-brand.mjs _site
       - name: Identificar el paquete de esta construcción
