@@ -156,6 +156,7 @@ jobs:
                   assert panel.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1"), f"Desbordamiento de análisis a {width}px"
                   assert page.locator(".introduccion").evaluate("(e) => getComputedStyle(e).backgroundColor") in ("rgb(0, 0, 0)", "rgb(17, 17, 17)"), "Franja principal no negra"
                   assert page.locator(".introduccion").evaluate("(e) => e.nextElementSibling.matches('.rutas-academicas')"), "Orden de navegación incorrecto"
+                  assert page.evaluate("document.querySelector('.busqueda').getBoundingClientRect().top >= document.querySelector('.rutas-academicas').getBoundingClientRect().bottom"), "El formulario se superpone a la navegación"
                   page.close()
               browser.close()
           PY
