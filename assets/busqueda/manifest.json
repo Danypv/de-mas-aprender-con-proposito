@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": "bb69134a1feaf881",
-  "bundle": "/assets/busqueda/bb69134a1feaf881/pagefind.js",
+  "revision": "b4a2de64735baa53",
+  "bundle": "/assets/busqueda/b4a2de64735baa53/pagefind.js",
   "count": 28,
   "publicationCount": 11,
   "entries": [
@@ -176,8 +176,8 @@
   ],
   "files": [
     {
-      "path": "filter/es_406a1f1.pf_filter",
-      "sha256": "a832e5a09c662e235e4632ba38043b8397d92d6a7b4ca2a366f6297bf4ffee11"
+      "path": "filter/es_83107b3.pf_filter",
+      "sha256": "df5d1c0fc570558d9ed8c8e2e9edb1bb03ee9505ffc49fd52edb91387813c6e3"
     },
     {
       "path": "fragment/es_1574f3f.pf_fragment",
@@ -208,8 +208,8 @@
       "sha256": "8255d60bf9254e02e42d80f5fc2125f67621324d72d2f8e62138ba5200c574aa"
     },
     {
-      "path": "fragment/es_4af2ca9.pf_fragment",
-      "sha256": "0bd2ca67090794ddafd48953c2585d8588c3d8f4203df7a4ad246b1d69590d2c"
+      "path": "fragment/es_36d4c0a.pf_fragment",
+      "sha256": "23ec7767461b055e1c722719edb38622b1de81513efd3591909ebe7eea70e11e"
     },
     {
       "path": "fragment/es_5402630.pf_fragment",
@@ -292,12 +292,12 @@
       "sha256": "9f0cd3fda429ce7be6b5f07132724d5c3b4d368ec9ea7fcd285ed29a6ee9e05e"
     },
     {
-      "path": "index/es_b5f23de.pf_index",
-      "sha256": "b48609071d6a36cb2b71fa3f8773527de65265ef9236b4fdafadcb6c6783350c"
+      "path": "index/es_ad12c24.pf_index",
+      "sha256": "987eb68543c97ab22407ddd17c4e2122d0851394cb42395bb8d38e4ed682310a"
     },
     {
       "path": "pagefind-entry.json",
-      "sha256": "a183d02ab709bc75e1e06fd19726f2a7eaf5050a30d7f5c3deceb8302cfb4fbb"
+      "sha256": "5ec6ac3d4f881fb338ce9392f38e482a4c0f203daa9cceb15703f51901721bdd"
     },
     {
       "path": "pagefind-highlight.js",
@@ -308,8 +308,8 @@
       "sha256": "4ca50d25bcab9e1c3afbc00ab5f7761114e83c8fc1b83d38655af1558b650c2a"
     },
     {
-      "path": "pagefind.es_337d67d511.pf_meta",
-      "sha256": "718d56f3298f8a825829800ddc38f98469fbb4f9957e43b45e6bf912de191dbc"
+      "path": "pagefind.es_a58572105c.pf_meta",
+      "sha256": "fca290795b90188942c6565861455a6d37e3e62c857a729f870b71bc20e913e7"
     },
     {
       "path": "pagefind.js",
