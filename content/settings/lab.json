@@ -15,6 +15,20 @@
       "image_alt": "Vista del centro de Medellín, con edificios históricos y una plaza arbolada, enmarcada en amarillo y acompañada de una lupa.",
       "url": "/lab/ciencia-en-la-ciudad/",
       "button": "Explorar el proyecto"
+    },
+    {
+      "id": "trama",
+      "enabled": true,
+      "title": "Trama",
+      "category": "Inteligencia abierta",
+      "status": "Versión inicial",
+      "label": "Moda y retail · Colombia",
+      "opening": "La moda, más allá del precio.",
+      "description": "Compara referencias, materiales y precios. Explora información verificable del sistema moda y sus canales comerciales.",
+      "image": "/assets/imagenes/lab/trama-denim.webp",
+      "image_alt": "Detalle de un tejido de denim índigo, imagen original creada para Trama.",
+      "url": "/lab/trama/",
+      "button": "Explorar el proyecto"
     }
   ]
 }

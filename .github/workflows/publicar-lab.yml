@@ -1,4 +1,4 @@
-name: Publicar DE+ con Ciencia en la ciudad
+name: Publicar DE+Lab · Ciencia en la ciudad y Trama
 
 on:
   push:
@@ -27,6 +27,8 @@ jobs:
       activo: ${{ steps.versiones.outputs.activo }}
       codigo: ${{ steps.versiones.outputs.codigo }}
       datos: ${{ steps.versiones.outputs.datos }}
+      trama_codigo: ${{ steps.versiones.outputs.trama_codigo }}
+      trama_datos: ${{ steps.versiones.outputs.trama_datos }}
     steps:
       - name: Comprobar versiones y modo de publicación
         id: versiones
@@ -34,21 +36,26 @@ jobs:
         with:
           script: |
             const repo = {owner: 'Danypv', repo: 'ciencia-en-la-ciudad'};
-            const [source, data, pages] = await Promise.all([
+            const trama = {owner: 'Danypv', repo: 'trama'};
+            const [source, data, pages, tramaSource, tramaData] = await Promise.all([
               github.rest.repos.getBranch({...repo, branch: 'main'}),
               github.rest.repos.getBranch({...repo, branch: 'datos'}),
-              github.rest.repos.getPages(context.repo)
+              github.rest.repos.getPages(context.repo),
+              github.rest.repos.getBranch({...trama, branch: 'main'}),
+              github.rest.repos.getBranch({...trama, branch: 'datos'})
             ]);
             const activo = pages.data.build_type === 'workflow';
             core.setOutput('activo', String(activo));
             core.setOutput('codigo', source.data.commit.sha);
             core.setOutput('datos', data.data.commit.sha);
+            core.setOutput('trama_codigo', tramaSource.data.commit.sha);
+            core.setOutput('trama_datos', tramaData.data.commit.sha);
             let previous = {};
             try {
               const response = await fetch('https://somosdemas.com/lab/publicacion.json?t=' + Date.now(), {signal: AbortSignal.timeout(20000)});
               if (response.ok) previous = await response.json();
             } catch (error) { core.info('Se comprobará la construcción completa: ' + error.message); }
-            const changed = previous.principal !== context.sha || previous.buscador !== source.data.commit.sha || previous.datos !== data.data.commit.sha;
+            const changed = previous.principal !== context.sha || previous.buscador !== source.data.commit.sha || previous.datos !== data.data.commit.sha || previous.trama_codigo !== tramaSource.data.commit.sha || previous.trama_datos !== tramaData.data.commit.sha;
             core.setOutput('construir', String(context.eventName !== 'schedule' || (activo && changed)));
             if (!activo) await core.summary.addRaw('Construcción de prueba: el sitio actual sigue intacto. Para activar, elegir GitHub Actions en Settings → Pages de este repositorio.').write();
       - name: Mantener activa la comprobación programada
@@ -80,6 +87,16 @@ jobs:
           repository: Danypv/ciencia-en-la-ciudad
           ref: ${{ needs.revisar.outputs.datos }}
           path: buscador/datos
+      - uses: actions/checkout@v6
+        with:
+          repository: Danypv/trama
+          ref: ${{ needs.revisar.outputs.trama_codigo }}
+          path: trama
+      - uses: actions/checkout@v6
+        with:
+          repository: Danypv/trama
+          ref: ${{ needs.revisar.outputs.trama_datos }}
+          path: trama-datos
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -125,15 +142,31 @@ jobs:
           ruta.write_text(json.dumps(resumen, ensure_ascii=False))
           PY
           python -m observatorio.validar_conexiones sitio/datos/conexiones
+      - name: Validar y preparar Trama sin modificar el buscador científico
+        run: |
+          (cd trama && python -m unittest discover -s pruebas)
+          node --check trama/sitio/app.js
+          test -f trama/sitio/index.html
+          test -f trama/sitio/imagenes/trama-denim.webp
+          test -f trama-datos/sitio/datos/estado.json
+          mkdir -p principal/lab/trama
+          cp -R trama/sitio/. principal/lab/trama/
+          cp trama-datos/sitio/datos/estado.json trama-datos/sitio/datos/estado.js principal/lab/trama/datos/
+          cp trama-datos/sitio/informe.html principal/lab/trama/informe.html
+          grep -q 'https://somosdemas.com/lab/trama/' principal/lab/trama/index.html
+          python -c "import json; from pathlib import Path; p=Path('principal/lab/trama/datos'); assert json.loads((p/'estado.js').read_text().removeprefix('const TRAMA = ').strip().removesuffix(';'))==json.loads((p/'estado.json').read_text())"
       - name: Integrar el buscador y comprobar todos sus fragmentos
         env:
           MAIN_SHA: ${{ github.sha }}
           SOURCE_SHA: ${{ needs.revisar.outputs.codigo }}
           DATA_SHA: ${{ needs.revisar.outputs.datos }}
+          TRAMA_SHA: ${{ needs.revisar.outputs.trama_codigo }}
+          TRAMA_DATA_SHA: ${{ needs.revisar.outputs.trama_datos }}
         run: |
           node principal/scripts/test-lab.mjs
           python principal/scripts/test-assemble-lab.py
           python principal/scripts/assemble-lab.py --main principal --search buscador/sitio --output _site --main-sha "$MAIN_SHA" --source-sha "$SOURCE_SHA" --data-sha "$DATA_SHA"
+          python -c "import json,os,pathlib; p=pathlib.Path('_site/lab/publicacion.json'); v=json.loads(p.read_text()); v.update(trama_codigo=os.environ['TRAMA_SHA'],trama_datos=os.environ['TRAMA_DATA_SHA']); p.write_text(json.dumps(v))"
       - name: Validar conexiones en el paquete integrado
         working-directory: buscador
         run: |
@@ -172,6 +205,17 @@ jobs:
                   assert page.locator(".introduccion").evaluate("(e) => e.nextElementSibling.matches('.rutas-academicas')"), "Orden de navegación incorrecto"
                   assert page.evaluate("document.querySelector('.busqueda').getBoundingClientRect().top >= document.querySelector('.rutas-academicas').getBoundingClientRect().bottom"), "El formulario se superpone a la navegación"
                   page.close()
+              if __import__('pathlib').Path('_site/lab/trama/index.html').exists():
+                  for width in (320, 390, 768, 1280):
+                      page = browser.new_page(viewport={'width':width,'height':844})
+                      page.goto('http://localhost:8765/lab/trama/')
+                      page.locator('.product').first.wait_for()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: desbordamiento a {width}px'
+                      page.locator('#q').fill('Chevignon')
+                      assert page.locator('.product').count() == 1
+                      page.locator('#reset').click()
+                      assert page.locator('.product').count() >= 3
+                      page.close()
               browser.close()
           PY
       - name: Comprobar marca y direcciones del paquete final
