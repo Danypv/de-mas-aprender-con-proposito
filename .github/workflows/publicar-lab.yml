@@ -144,6 +144,8 @@ jobs:
         run: |
           (cd trama && python -m unittest discover -s pruebas)
           node --check trama/sitio/app.js
+          node --check trama/sitio/seguimiento.js
+          (cd trama && node --test pruebas/*.test.js)
           test -f trama/sitio/index.html
           test -f trama/sitio/imagenes/trama-denim.webp
           test -f trama-datos/sitio/datos/estado.json
@@ -208,6 +210,12 @@ jobs:
                       page = browser.new_page(viewport={'width':width,'height':844})
                       page.goto('http://localhost:8765/lab/trama/')
                       page.locator('.product').first.wait_for()
+                      assert page.locator('#local-catalog summary').count() == 1, 'Trama: falta el importador privado'
+                      page.locator('#local-catalog summary').click()
+                      assert page.locator('#local-file').is_visible(), 'Trama: importador no visible'
+                      assert page.locator('#weekly-panel').count() == 1, 'Trama: falta seguimiento de cortes'
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: importador desborda a {width}px'
+                      page.locator('#local-catalog summary').click()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: desbordamiento a {width}px'
                       page.locator('#q').fill('Chevignon')
                       assert page.locator('.product').count() == 1
@@ -252,11 +260,16 @@ jobs:
       - name: Verificar la fecha y las cifras públicas
         env:
           ESPERADO: ${{ needs.construir.outputs.cifras }}
+          TRAMA_ESPERADO: ${{ needs.revisar.outputs.trama_codigo }}
+          TRAMA_DATOS_ESPERADOS: ${{ needs.revisar.outputs.trama_datos }}
         run: |
           for intento in {1..18}; do
             if curl -fsS --max-time 15 "https://somosdemas.com/lab/ciencia-en-la-ciudad/datos/resumen.json?v=$GITHUB_RUN_ID-$intento" | jq -e --argjson esperado "$ESPERADO" '{actualizado,publicaciones,revistas,instituciones} == $esperado'; then
-              echo "$ESPERADO" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
+              if curl -fsS --max-time 15 "https://somosdemas.com/lab/publicacion.json?v=$GITHUB_RUN_ID-$intento" | jq -e --arg codigo "$TRAMA_ESPERADO" --arg datos "$TRAMA_DATOS_ESPERADOS" '.trama_codigo == $codigo and .trama_datos == $datos'; then
+                echo "$ESPERADO" >> "$GITHUB_STEP_SUMMARY"
+                echo "TRAMA publicado: $TRAMA_ESPERADO · datos: $TRAMA_DATOS_ESPERADOS" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
             fi
             sleep 15
           done
