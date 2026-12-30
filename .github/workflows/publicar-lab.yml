@@ -218,6 +218,9 @@ jobs:
                       assert page.locator('.product').count() == 0
                       assert page.locator('#local-file, #export').count() == 0
                       assert page.locator('#drive-connect').is_visible()
+                      assert page.locator('#drive-connect').inner_text() == 'Continuar con Google'
+                      assert page.locator('#drive-key').is_hidden(), 'TRAMA: la clave solo se usa al vincular'
+                      assert page.locator('#drive-pick').is_hidden()
                       page.locator('#drive-config summary').click()
                       assert page.locator('#drive-key').is_visible()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'TRAMA: desbordamiento de configuración a {width}px'
