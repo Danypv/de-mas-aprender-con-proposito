@@ -153,9 +153,10 @@ jobs:
           mkdir -p principal/lab/trama
           cp -R trama/sitio/. principal/lab/trama/
           cp trama-datos/sitio/datos/estado.json trama-datos/sitio/datos/estado.js principal/lab/trama/datos/
-          cp trama-datos/sitio/informe.html principal/lab/trama/informe.html
+          rm -f principal/lab/trama/informe.html
           grep -q 'https://somosdemas.com/lab/trama/' principal/lab/trama/index.html
           python -c "import json; from pathlib import Path; p=Path('principal/lab/trama/datos'); assert json.loads((p/'estado.js').read_text().removeprefix('const TRAMA = ').strip().removesuffix(';'))==json.loads((p/'estado.json').read_text())"
+          python -c "import json; from pathlib import Path; p=Path('principal/lab/trama/datos'); d=json.loads((p/'estado.json').read_text()); public={'productos':[], 'trm':d.get('trm',{})}; (p/'estado.json').write_text(json.dumps(public,ensure_ascii=False)); (p/'estado.js').write_text('const TRAMA = '+json.dumps(public,ensure_ascii=False)+';');"
       - name: Integrar el buscador y comprobar todos sus fragmentos
         env:
           MAIN_SHA: ${{ github.sha }}
@@ -210,23 +211,23 @@ jobs:
                   for width in (320, 390, 768, 1280):
                       page = browser.new_page(viewport={'width':width,'height':844})
                       page.goto('http://localhost:8765/lab/trama/')
-                      page.locator('.product').first.wait_for()
-                      assert page.locator('#local-catalog summary').count() == 1, 'Trama: falta el importador privado'
-                      page.locator('#local-catalog summary').click()
-                      assert page.locator('#local-file').is_visible(), 'Trama: importador no visible'
-                      assert page.locator('#weekly-panel').count() == 1, 'Trama: falta seguimiento de cortes'
-                      assert page.locator('#drive-connect').is_visible(), 'Trama: falta conexión privada de Google Drive'
+                      assert page.locator('#acceso').is_visible(), 'TRAMA: falta portada de acceso'
+                      assert page.locator('#explorar').is_hidden()
+                      assert page.locator('#observatorio').is_hidden()
+                      assert page.locator('#private-nav').is_hidden()
+                      assert page.locator('.product').count() == 0
+                      assert page.locator('#local-file, #export').count() == 0
+                      assert page.locator('#drive-connect').is_visible()
                       page.locator('#drive-config summary').click()
-                      assert page.locator('#drive-client').is_visible(), 'Trama: configuración de Google no visible'
-                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: configuración Google desborda a {width}px'
+                      assert page.locator('#drive-key').is_visible()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'TRAMA: desbordamiento de configuración a {width}px'
                       page.locator('#drive-config summary').click()
-                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: importador desborda a {width}px'
-                      page.locator('#local-catalog summary').click()
-                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: desbordamiento a {width}px'
-                      page.locator('#q').fill('Chevignon')
-                      assert page.locator('.product').count() == 1
-                      page.locator('#reset').click()
-                      assert page.locator('.product').count() >= 3
+                      page.locator('#public-nav [data-tab="metodo"]').click()
+                      assert page.locator('#metodo').is_visible()
+                      page.locator('#herocta').click()
+                      assert page.locator('#acceso').is_visible()
+                      assert page.locator('#explorar').is_hidden()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'TRAMA: desbordamiento a {width}px'
                       page.close()
               browser.close()
           PY
