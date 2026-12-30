@@ -144,6 +144,7 @@ jobs:
         run: |
           (cd trama && python -m unittest discover -s pruebas)
           node --check trama/sitio/app.js
+          node --check trama/sitio/catalogo-local.js
           node --check trama/sitio/seguimiento.js
           node --check trama/sitio/drive-sync.js
           (cd trama && node --test pruebas/*.test.js)
