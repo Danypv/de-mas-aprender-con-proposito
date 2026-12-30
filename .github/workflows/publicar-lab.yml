@@ -145,6 +145,7 @@ jobs:
           (cd trama && python -m unittest discover -s pruebas)
           node --check trama/sitio/app.js
           node --check trama/sitio/seguimiento.js
+          node --check trama/sitio/drive-sync.js
           (cd trama && node --test pruebas/*.test.js)
           test -f trama/sitio/index.html
           test -f trama/sitio/imagenes/trama-denim.webp
@@ -214,6 +215,11 @@ jobs:
                       page.locator('#local-catalog summary').click()
                       assert page.locator('#local-file').is_visible(), 'Trama: importador no visible'
                       assert page.locator('#weekly-panel').count() == 1, 'Trama: falta seguimiento de cortes'
+                      assert page.locator('#drive-connect').is_visible(), 'Trama: falta conexión privada de Google Drive'
+                      page.locator('#drive-config summary').click()
+                      assert page.locator('#drive-client').is_visible(), 'Trama: configuración de Google no visible'
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: configuración Google desborda a {width}px'
+                      page.locator('#drive-config summary').click()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: importador desborda a {width}px'
                       page.locator('#local-catalog summary').click()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Trama: desbordamiento a {width}px'
