@@ -232,6 +232,30 @@ jobs:
                       assert page.locator('#acceso').is_visible()
                       assert page.locator('#explorar').is_hidden()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'TRAMA: desbordamiento a {width}px'
+                      # Prueba de interfaz con datos sintéticos en memoria; no usa Drive ni autentica usuarios.
+                      page.evaluate("""() => {
+                          const date = TramaCatalogoLocal.todayBogota();
+                          const fields = ['marca','referencia','codigo_variante_observado','categoria','silueta','precio_observado_COP','precio_base_mostrado_COP','color_declarado','composicion_declarada','antiguedad_indice_reportada','url_oficial','fecha_consulta','mercado','genero','estado_precio','publicado_en_trama','nota_control_calidad'];
+                          const rows = ['Hombre','Mujer','Unisex','No declarado'].map((gender,i)=>[
+                              'Americanino','TEST-'+i,'TEST-'+i+'-A','Jeans','Slim','100000','','Azul','100% algodón','hoy','https://www.americanino.com/prueba-genero-'+i+'/p',date,'CO',gender,'indexado_no_confirmado_en_vivo','no',''
+                          ]);
+                          applyCrops([fields,...rows].map(r=>r.join(',')).join(String.fromCharCode(10)),date,null,'');
+                          session(true);
+                      }""")
+                      gender = page.get_by_label('Género', exact=True)
+                      assert gender.is_visible()
+                      assert gender.locator('option').all_text_contents() == ['Todos los géneros','Masculino','Femenino','Unisex']
+                      assert page.locator('.product').count() == 4
+                      for value in ('Hombre','Mujer','Unisex'):
+                          gender.select_option(value)
+                          assert page.locator('.product').count() == 1
+                      page.locator('#reset').click()
+                      assert gender.input_value() == ''
+                      assert page.locator('.product').count() == 4
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'TRAMA: desbordamiento de filtros a {width}px'
+                      page.evaluate('session(false)')
+                      assert page.locator('#explorar').is_hidden()
+                      assert page.locator('.product').count() == 0
                       page.close()
               browser.close()
           PY
